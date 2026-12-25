@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ولی نفسیاتی کلینک | WALI CLINIC — Psychiatric Center فیصل آباد</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Nastaliq Urdu, Noto Sans Urdu & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Noto+Sans+Urdu:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* Dynamic Blue Theme Variables (Default: Royal Navy Blue) */
+        :root {
+            --brand-dark: #0A1E38;
+            --brand-navy: #0F294A;
+            --brand-primary: #1D4ED8;
+            --brand-secondary: #2563EB;
+            --brand-accent: #C59B27;
+            --brand-ice: #EFF6FF;
+            --brand-border: #BFDBFE;
+            --brand-bg: #F8FAFC;
+        }
+
+        /* Theme 2: Ocean Medical Blue */
+        html[data-blue-theme="ocean"] {
+            --brand-dark: #082F49;
+            --brand-navy: #0C4A6E;
+            --brand-primary: #0284C7;
+            --brand-secondary: #0369A1;
+            --brand-accent: #0D9488;
+            --brand-ice: #F0F9FF;
+            --brand-border: #BAE6FD;
+            --brand-bg: #F8FAFC;
+        }
+
+        /* Theme 3: Deep Cobalt & Indigo Blue */
+        html[data-blue-theme="cobalt"] {
+            --brand-dark: #172554;
+            --brand-navy: #1E3A8A;
+            --brand-primary: #2563EB;
+            --brand-secondary: #1D4ED8;
+            --brand-accent: #D97706;
+            --brand-ice: #EEF2FF;
+            --brand-border: #C7D2FE;
+            --brand-bg: #F8FAFC;
+        }
+
+        /* Base Typography & Generous Urdu Line-Height */
+        html {
+            font-size: 16.5px;
+            transition: font-size 0.2s ease;
+        }
+        html.font-large {
+            font-size: 18.5px;
+        }
+        body {
+            font-family: 'Noto Sans Urdu', 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--brand-bg);
+            color: #0F172A;
+            line-height: 1.85;
+            overflow-x: hidden;
+        }
+        .font-en {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .font-nastaliq {
+            font-family: 'Noto Nastaliq Urdu', serif;
+            line-height: 2.15 !important;
+        }
+        .urdu-body {
+            line-height: 1.9;
+        }
+
+        /* Theme Utility Classes */
+        .bg-brand-dark { background-color: var(--brand-dark); }
+        .bg-brand-navy { background-color: var(--brand-navy); }
+        .bg-brand-primary { background-color: var(--brand-primary); }
+        .bg-brand-ice { background-color: var(--brand-ice); }
+        .text-brand-navy { color: var(--brand-navy); }
+        .text-brand-primary { color: var(--brand-primary); }
+        .text-brand-accent { color: var(--brand-accent); }
+        .border-brand { border-color: var(--brand-border); }
+        .border-brand-navy { border-color: var(--brand-navy); }
+
+        .btn-brand-gradient {
+            background: linear-gradient(135deg, var(--brand-navy) 0%, var(--brand-primary) 100%);
+            transition: all 0.25s ease;
+        }
+        .btn-brand-gradient:hover {
+            filter: brightness(1.08);
+            transform: translateY(-1px);
+        }
+
+        /* Subtle Medical Grid Pattern */
+        .medical-grid-bg {
+            background-image: radial-gradient(var(--brand-border) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-blue-800 selection:text-white">
+
+    <!-- 1. TOP OFFICIAL SPIRITUAL & CONTACT BAR -->
+    <div class="bg-brand-dark text-white py-2.5 px-4 border-b border-blue-900/60">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2 text-xs sm:text-sm">
+            <!-- Spiritual Motto -->
+            <div class="flex items-center gap-2.5 text-blue-100 font-medium text-center md:text-right">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-blue-900/80 border border-blue-700 text-amber-300 text-xs">
+                    <i class="fa-solid fa-crescent-moon"></i>
+                </span>
+                <span class="font-semibold tracking-wide">ھوالشافی — اللہ تعالیٰ کی رحمت سے کبھی مایوس نہیں ہونا چاہیے</span>
+            </div>
+
+            <!-- Blue Shade Switcher + Direct Phone/WhatsApp -->
+            <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+                <!-- Blue Shade Switcher Pills -->
+                <div class="flex items-center gap-1.5 bg-white/10 backdrop-blur-sm px-2.5 py-1 rounded-full border border-white/15" title="نیلے رنگ کا شیڈ تبدیل کریں">
+                    <span class="text-[11px] text-blue-200 ml-1">تھیم شیڈ:</span>
+                    <button type="button" data-theme-choice="royal" class="theme-pill px-2 py-0.5 rounded-full text-[11px] font-bold bg-white text-[#0F294A] transition">رائل نیوی</button>
+                    <button type="button" data-theme-choice="ocean" class="theme-pill px-2 py-0.5 rounded-full text-[11px] font-medium text-blue-100 hover:bg-white/20 transition">اوشین بلیو</button>
+                    <button type="button" data-theme-choice="cobalt" class="theme-pill px-2 py-0.5 rounded-full text-[11px] font-medium text-blue-100 hover:bg-white/20 transition">کوبالٹ</button>
+                </div>
+
+                <div class="hidden sm:flex items-center gap-3 text-blue-100 font-en text-xs sm:text-sm" dir="ltr">
+                    <a href="tel:0418545666" class="hover:text-white transition flex items-center gap-1.5 font-semibold">
+                        <i class="fa-solid fa-phone-volume text-sky-300"></i>
+                        <span>041-8545666</span>
+                    </a>
+                    <span class="text-blue-700">|</span>
+                    <a href="https://wa.me/923218545666" target="_blank" class="hover:text-white transition flex items-center gap-1.5 font-semibold">
+                        <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
+                        <span>0321-8545666</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN STICKY NAVIGATION HEADER -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-brand">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-3.5 gap-3">
+                
+                <!-- Official Clinic Emblem & Title -->
+                <a href="#about" class="flex items-center gap-3.5 group shrink-0">
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl btn-brand-gradient flex items-center justify-center text-white shadow-md border border-blue-400/30">
+                        <!-- Custom Medical Brain + Shield SVG -->
+                        <svg class="w-7 h-7 sm:w-8 sm:h-8 text-blue-50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 4.5a2.5 2.5 0 0 0-4.96-.46 2.5 2.5 0 0 0-1.98 3 2.5 2.5 0 0 0-1.32 4.24 3 3 0 0 0 .34 5.58 2.5 2.5 0 0 0 2.96 3.08A2.5 2.5 0 0 0 12 19.5a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 12 4.5"/>
+                            <path d="M12 4.5v15"/>
+                            <path d="M8 9h2"/>
+                            <path d="M14 9h2"/>
+                            <path d="M8 14h2"/>
+                            <path d="M14 14h2"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="text-xl sm:text-2xl font-bold text-brand-navy font-nastaliq">ولی نفسیاتی کلینک</h1>
+                            <span class="hidden xl:inline-block bg-brand-ice text-brand-primary border border-brand text-[11px] font-bold px-2.5 py-0.5 rounded-full">فیصل آباد</span>
+                        </div>
+                        <p class="font-en text-[11px] sm:text-xs font-extrabold tracking-widest text-slate-600 uppercase" dir="ltr">
+                            WALI CLINIC — Psychiatric Center
+                        </p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-6 text-[15px] font-bold text-slate-700">
+                    <a href="#about" class="hover:text-brand-primary transition">تعارف</a>
+                    <a href="#doctors" class="hover:text-brand-primary transition">ماہرینِ نفسیات</a>
+                    <a href="#conditions" class="hover:text-brand-primary transition">علامات و علاج</a>
+                    <a href="#whatsapp-guide" class="hover:text-brand-primary transition">واٹس ایپ رہنمائی</a>
+                    <a href="#timings-location" class="hover:text-brand-primary transition">اوقاتِ کار و پتہ</a>
+                    <a href="#appointment" class="hover:text-brand-primary transition">وقت طے کریں</a>
+                </nav>
+
+                <!-- Accessibility Font Toggle & Action Buttons -->
+                <div class="flex items-center gap-2 sm:gap-2.5">
+                    <!-- Font Size Control -->
+                    <div class="hidden sm:flex items-center bg-brand-ice border border-brand rounded-xl p-1" title="تحریر کا سائز تبدیل کریں">
+                        <button type="button" id="font-dec" class="px-2 py-1 text-xs font-en font-bold text-brand-navy hover:bg-white rounded-lg transition" dir="ltr">A-</button>
+                        <button type="button" id="font-inc" class="px-2 py-1 text-xs font-en font-bold text-brand-navy hover:bg-white rounded-lg transition" dir="ltr">A+</button>
+                    </div>
+
+                    <a href="tel:0418545666" class="hidden xl:inline-flex items-center gap-2 bg-brand-ice hover:bg-blue-100 text-brand-navy border border-brand px-3.5 py-2.5 rounded-xl font-bold text-sm transition">
+                        <i class="fa-solid fa-phone text-brand-primary"></i>
+                        <span class="font-en" dir="ltr">041-8545666</span>
+                    </a>
+
+                    <a href="#appointment" class="btn-brand-gradient text-white px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm shadow-md flex items-center gap-2">
+                        <i class="fa-regular fa-calendar-check"></i>
+                        <span>وقت طے کریں</span>
+                    </a>
+
+                    <!-- Mobile Drawer Button -->
+                    <button type="button" id="mobile-menu-btn" class="lg:hidden p-2.5 rounded-xl text-brand-navy bg-brand-ice border border-brand focus:outline-none" aria-label="مینو کھولیں">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-brand px-4 pt-3 pb-5 space-y-2 shadow-xl">
+            <a href="#about" class="block px-4 py-2.5 rounded-xl text-slate-800 hover:bg-brand-ice font-bold">تعارف</a>
+            <a href="#doctors" class="block px-4 py-2.5 rounded-xl text-slate-800 hover:bg-brand-ice font-bold">ماہرینِ نفسیات</a>
+            <a href="#conditions" class="block px-4 py-2.5 rounded-xl text-slate-800 hover:bg-brand-ice font-bold">علامات و علاج</a>
+            <a href="#whatsapp-guide" class="block px-4 py-2.5 rounded-xl text-slate-800 hover:bg-brand-ice font-bold">واٹس ایپ رہنمائی</a>
+            <a href="#timings-location" class="block px-4 py-2.5 rounded-xl text-slate-800 hover:bg-brand-ice font-bold">اوقاتِ کار و پتہ</a>
+            <a href="#appointment" class="block px-4 py-2.5 rounded-xl text-slate-800 hover:bg-brand-ice font-bold">وقت طے کریں</a>
+            <div class="grid grid-cols-2 gap-2 pt-2">
+                <a href="tel:0418545666" class="text-center bg-brand-ice text-brand-navy border border-brand py-2.5 rounded-xl font-bold text-sm font-en" dir="ltr">041-8545666</a>
+                <a href="https://wa.me/923218545666" target="_blank" class="text-center bg-emerald-600 text-white py-2.5 rounded-xl font-bold text-sm font-en" dir="ltr">0321-8545666</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION (OFFICIAL MEDICAL AESTHETIC) -->
+    <section id="about" class="relative overflow-hidden bg-gradient-to-b from-white via-[#EFF6FF]/60 to-[#F8FAFC] medical-grid-bg pt-12 pb-16 lg:pt-16 lg:pb-24 border-b border-brand">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Right Column: Authoritative Headline & Trust Pillars -->
+                <div class="lg:col-span-7 text-center lg:text-right space-y-6">
+                    <div class="inline-flex items-center gap-2.5 bg-white border border-brand text-brand-navy px-4 py-2 rounded-full text-xs sm:text-sm font-bold shadow-sm">
+                        <span class="w-2.5 h-2.5 rounded-full bg-brand-primary animate-pulse"></span>
+                        <span>آفیشل میڈیکل سینٹر • پیپلز کالونی، ڈی گراؤنڈ، فیصل آباد</span>
+                    </div>
+
+                    <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-bold text-brand-navy font-nastaliq">
+                        ذہنی و نفسیاتی امراض کا مستند، سائنسی اور باوقار علاج
+                    </h2>
+
+                    <p class="text-base sm:text-lg text-slate-700 urdu-body max-w-2xl mx-auto lg:mx-0">
+                        جدید طبی اصولوں، مکمل رازداری اور ہمدردانہ نگہداشت کے ساتھ ذہنی سکون کی جانب ایک بااعتماد قدم۔ عاملوں اور غیر سائنسی طریقوں کے بجائے مستند ماہرینِ نفسیات سے رجوع کریں۔
+                    </p>
+
+                    <!-- Primary Official CTAs -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="tel:0418545666" class="w-full sm:w-auto btn-brand-gradient text-white px-7 py-4 rounded-2xl font-bold text-base shadow-lg flex items-center justify-center gap-3">
+                            <i class="fa-solid fa-phone-volume text-lg"></i>
+                            <span>کال کر کے وقت طے کریں <span class="font-en text-xs opacity-90 font-normal" dir="ltr">(041-8545666)</span></span>
+                        </a>
+                        <a href="https://wa.me/923218545666?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%DB%8C%DA%A9%D9%85%D8%8C%20%D9%88%D9%84%DB%8C%20%D9%86%D9%81%D8%B3%DB%8C%D8%A7%D8%AA%DB%8C%20%DA%A9%D9%84%DB%8C%D9%86%DA%A9%20%D9%85%DB%8C%DA%BA%20%DA%88%D8%A7%DA%A9%D9%B9%D8%B1%20%D8%B9%D8%A7%D8%B5%D9%85%20%D9%85%D9%86%DB%8C%D8%B1%20%D8%B3%DB%92%20%D9%85%D8%B4%D9%88%D8%B1%DB%92%20%DA%A9%DB%92%20%D9%84%DB%8C%DB%92%20%D8%B1%D8%A7%D8%A8%D8%B7%DB%81%20%DA%A9%D8%B1%D9%86%D8%A7%20%DB%81%DB%92%DB%94" target="_blank" class="w-full sm:w-auto bg-white hover:bg-emerald-50 text-emerald-800 border-2 border-emerald-600 px-7 py-3.5 rounded-2xl font-bold text-base shadow-sm transition flex items-center justify-center gap-2.5">
+                            <i class="fa-brands fa-whatsapp text-2xl text-emerald-600"></i>
+                            <span>واٹس ایپ پر رابطہ کریں</span>
+                        </a>
+                    </div>
+
+                    <!-- 4 Quick Trust Badges -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6">
+                        <div class="bg-white p-3.5 rounded-2xl border border-brand shadow-sm text-center lg:text-right">
+                            <div class="text-brand-primary text-lg mb-1"><i class="fa-solid fa-user-shield"></i></div>
+                            <p class="font-bold text-brand-navy text-sm">مکمل رازداری</p>
+                            <p class="font-en text-[11px] text-slate-500">100% Confidentiality</p>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-2xl border border-brand shadow-sm text-center lg:text-right">
+                            <div class="text-brand-primary text-lg mb-1"><i class="fa-solid fa-stethoscope"></i></div>
+                            <p class="font-bold text-brand-navy text-sm">مستند ماہرین</p>
+                            <p class="font-en text-[11px] text-slate-500">PM&DC Registered</p>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-2xl border border-brand shadow-sm text-center lg:text-right">
+                            <div class="text-emerald-600 text-lg mb-1"><i class="fa-brands fa-whatsapp"></i></div>
+                            <p class="font-bold text-brand-navy text-sm">واٹس ایپ فالو اپ</p>
+                            <p class="font-en text-[11px] text-slate-500">Prescription Follow-up</p>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-2xl border border-brand shadow-sm text-center lg:text-right">
+                            <div class="text-amber-600 text-lg mb-1"><i class="fa-regular fa-calendar-xmark"></i></div>
+                            <p class="font-bold text-brand-navy text-sm">اتوار تعطیل</p>
+                            <p class="font-en text-[11px] text-slate-500">Appointment Required</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Left Column: Official Clinic Information Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-3xl shadow-xl border border-brand overflow-hidden">
+                        <!-- Navy Header -->
+                        <div class="bg-brand-navy p-6 sm:p-7 text-white relative border-b-4" style="border-bottom-color: var(--brand-accent);">
+                            <div class="flex items-center justify-between gap-4">
+                                <div>
+                                    <span class="text-xs font-semibold text-blue-200 block mb-1">مرکزِ امراضِ ذہنی و نفسیاتی</span>
+                                    <h3 class="text-2xl sm:text-3xl font-bold font-nastaliq text-white">ولی نفسیاتی کلینک</h3>
+                                    <p class="font-en text-xs tracking-widest uppercase text-sky-300 mt-1" dir="ltr">WALI CLINIC — PSYCHIATRIC CENTER</p>
+                                </div>
+                                <div class="w-14 h-14 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-hospital-user text-2xl text-amber-300"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Details -->
+                        <div class="p-6 space-y-5">
+                            <!-- Lead Consultant Summary -->
+                            <div class="flex items-center justify-between bg-brand-ice p-4 rounded-2xl border border-brand">
+                                <div>
+                                    <p class="text-xs font-bold text-brand-primary">کنسلٹنٹ ماہرِ نفسیات</p>
+                                    <h4 class="text-xl font-bold text-brand-navy font-nastaliq">ڈاکٹر عاصم منیر</h4>
+                                    <p class="font-en text-xs text-slate-600 font-semibo
