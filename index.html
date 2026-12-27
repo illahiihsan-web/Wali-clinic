@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="ur" dir="rtl" class="scroll-smooth">
 <head>
@@ -71,6 +71,7 @@
             line-height: 1.85;
             margin: 0;
             padding: 0;
+            perspective: 1200px;
         }
         .font-en {
             font-family: 'Plus Jakarta Sans', sans-serif;
@@ -94,19 +95,114 @@
         .border-brand { border-color: var(--brand-border); }
         .border-brand-navy { border-color: var(--brand-navy); }
 
+        /* Tactile 3D Push Button */
         .btn-brand-gradient {
             background: linear-gradient(135deg, var(--brand-navy) 0%, var(--brand-primary) 100%);
-            transition: all 0.25s ease;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.28),
+                0 6px 0 var(--brand-dark),
+                0 14px 24px rgba(10, 30, 56, 0.26);
         }
         .btn-brand-gradient:hover {
             filter: brightness(1.08);
-            transform: translateY(-1px);
+            transform: translateY(-2px);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.35),
+                0 8px 0 var(--brand-dark),
+                0 18px 30px rgba(10, 30, 56, 0.32);
+        }
+        .btn-brand-gradient:active {
+            transform: translateY(4px);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.15),
+                0 2px 0 var(--brand-dark),
+                0 5px 10px rgba(10, 30, 56, 0.22);
+        }
+
+        /* Secondary 3D Push Button (WhatsApp) */
+        .btn-3d-whatsapp {
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.9),
+                0 5px 0 #047857,
+                0 12px 20px rgba(5, 150, 105, 0.18);
+        }
+        .btn-3d-whatsapp:hover {
+            transform: translateY(-2px);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 1),
+                0 7px 0 #047857,
+                0 16px 26px rgba(5, 150, 105, 0.24);
+        }
+        .btn-3d-whatsapp:active {
+            transform: translateY(3px);
+            box-shadow:
+                0 2px 0 #047857,
+                0 4px 10px rgba(5, 150, 105, 0.16);
         }
 
         /* Subtle Medical Grid Pattern */
         .medical-grid-bg {
             background-image: radial-gradient(var(--brand-border) 1px, transparent 1px);
             background-size: 24px 24px;
+        }
+
+        /* 3D Perspective & Depth System */
+        .scene-3d {
+            perspective: 1200px;
+            transform-style: preserve-3d;
+        }
+        .card-3d {
+            transform-style: preserve-3d;
+            will-change: transform;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.92),
+                inset 0 -2px 0 rgba(15, 41, 74, 0.04),
+                0 12px 24px rgba(15, 41, 74, 0.09),
+                0 24px 48px rgba(10, 30, 56, 0.11);
+        }
+        .card-3d:hover {
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 1),
+                inset 0 -2px 0 rgba(15, 41, 74, 0.05),
+                0 20px 36px rgba(15, 41, 74, 0.14),
+                0 34px 64px rgba(10, 30, 56, 0.16);
+        }
+        .card-3d-lift:hover {
+            transform: translateY(-6px) translateZ(10px);
+        }
+        .badge-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.95),
+                0 5px 0 rgba(191, 219, 254, 0.72),
+                0 10px 18px rgba(15, 41, 74, 0.08);
+        }
+        .badge-3d:hover {
+            transform: translateY(-3px) rotateX(5deg);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 1),
+                0 8px 0 rgba(191, 219, 254, 0.85),
+                0 16px 24px rgba(15, 41, 74, 0.13);
+        }
+        .emblem-3d {
+            transform-style: preserve-3d;
+            box-shadow:
+                inset 0 2px 2px rgba(255, 255, 255, 0.35),
+                0 5px 0 var(--brand-dark),
+                0 12px 22px rgba(10, 30, 56, 0.26);
+        }
+        .header-3d {
+            box-shadow: 0 10px 26px rgba(10, 30, 56, 0.08);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .card-3d, .card-3d-lift, .badge-3d, .btn-brand-gradient, .btn-3d-whatsapp {
+                transition: none !important;
+                transform: none !important;
+            }
         }
     </style>
 </head>
@@ -117,7 +213,7 @@
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2 text-xs sm:text-sm">
             <!-- Spiritual Motto -->
             <div class="flex items-center gap-2 text-blue-100 font-medium text-center md:text-right">
-                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-blue-900/80 border border-blue-700 text-amber-300 text-xs shrink-0">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-blue-900/80 border border-blue-700 text-amber-300 text-xs shrink-0 shadow-inner">
                     <i class="fa-solid fa-crescent-moon"></i>
                 </span>
                 <span class="font-semibold tracking-wide">ھوالشافی — اللہ تعالیٰ کی رحمت سے کبھی مایوس نہیں ہونا چاہیے</span>
@@ -148,13 +244,13 @@
     </div>
 
     <!-- MAIN STICKY NAVIGATION HEADER -->
-    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-brand w-full">
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md header-3d border-b border-brand w-full">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center py-3 gap-2">
                 
                 <!-- Official Clinic Emblem & Title -->
-                <a href="#about" class="flex items-center gap-2.5 sm:gap-3.5 group min-w-0">
-                    <div class="w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl btn-brand-gradient flex items-center justify-center text-white shadow-md border border-blue-400/30 shrink-0">
+                <a href="#about" class="flex items-center gap-2.5 sm:gap-3.5 group min-w-0 scene-3d">
+                    <div class="w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl btn-brand-gradient emblem-3d flex items-center justify-center text-white border border-blue-400/30 shrink-0">
                         <svg class="w-6 h-6 sm:w-8 sm:h-8 text-blue-50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M12 4.5a2.5 2.5 0 0 0-4.96-.46 2.5 2.5 0 0 0-1.98 3 2.5 2.5 0 0 0-1.32 4.24 3 3 0 0 0 .34 5.58 2.5 2.5 0 0 0 2.96 3.08A2.5 2.5 0 0 0 12 19.5a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 12 4.5"/>
                             <path d="M12 4.5v15"/>
@@ -192,12 +288,12 @@
                         <button type="button" id="font-inc" class="px-2 py-1 text-xs font-en font-bold text-brand-navy hover:bg-white rounded-lg transition" dir="ltr">A+</button>
                     </div>
 
-                    <a href="tel:0418545666" class="hidden xl:inline-flex items-center gap-2 bg-brand-ice hover:bg-blue-100 text-brand-navy border border-brand px-3.5 py-2.5 rounded-xl font-bold text-sm transition">
+                    <a href="tel:0418545666" class="hidden xl:inline-flex items-center gap-2 bg-brand-ice hover:bg-blue-100 text-brand-navy border border-brand px-3.5 py-2.5 rounded-xl font-bold text-sm transition badge-3d">
                         <i class="fa-solid fa-phone text-brand-primary"></i>
                         <span class="font-en" dir="ltr">041-8545666</span>
                     </a>
 
-                    <a href="#appointment" class="btn-brand-gradient text-white px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl font-bold text-xs sm:text-sm shadow-md flex items-center gap-1.5">
+                    <a href="#appointment" class="btn-brand-gradient text-white px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1.5">
                         <i class="fa-regular fa-calendar-check"></i>
                         <span>وقت</span>
                     </a>
@@ -226,13 +322,13 @@
     </header>
 
     <!-- 2. HERO SECTION -->
-    <section id="about" class="relative overflow-hidden bg-gradient-to-b from-white via-[#EFF6FF]/60 to-[#F8FAFC] medical-grid-bg pt-8 pb-14 lg:pt-16 lg:pb-24 border-b border-brand w-full">
+    <section id="about" class="relative overflow-hidden bg-gradient-to-b from-white via-[#EFF6FF]/60 to-[#F8FAFC] medical-grid-bg pt-8 pb-14 lg:pt-16 lg:pb-24 border-b border-brand w-full scene-3d">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                 
                 <!-- Right Column -->
                 <div class="lg:col-span-7 text-center lg:text-right space-y-5">
-                    <div class="inline-flex items-center gap-2 bg-white border border-brand text-brand-navy px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold shadow-sm">
+                    <div class="inline-flex items-center gap-2 bg-white border border-brand text-brand-navy px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold badge-3d">
                         <span class="w-2.5 h-2.5 rounded-full bg-brand-primary animate-pulse shrink-0"></span>
                         <span>آفیشل میڈیکل سینٹر • پیپلز کالونی، فیصل آباد</span>
                     </div>
@@ -247,11 +343,11 @@
 
                     <!-- Primary CTAs -->
                     <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
-                        <a href="tel:0418545666" class="w-full sm:w-auto btn-brand-gradient text-white px-5 py-3.5 rounded-2xl font-bold text-sm sm:text-base shadow-lg flex items-center justify-center gap-2">
+                        <a href="tel:0418545666" class="w-full sm:w-auto btn-brand-gradient text-white px-5 py-3.5 rounded-2xl font-bold text-sm sm:text-base flex items-center justify-center gap-2">
                             <i class="fa-solid fa-phone-volume"></i>
                             <span>کال کر کے وقت طے کریں <span class="font-en text-xs opacity-90" dir="ltr">(041-8545666)</span></span>
                         </a>
-                        <a href="https://wa.me/923218545666?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%DB%8C%DA%A9%D9%85%D8%8C%20%D9%88%D9%84%DB%8C%20%D9%86%D9%81%D8%B3%DB%8C%D8%A7%D8%AA%DB%8C%20%DA%A9%D9%84%DB%8C%D9%86%DA%A9%20%D9%85%DB%8C%DA%BA%20%DA%88%D8%A7%DA%A9%D9%B9%D8%B1%20%D8%B9%D8%A7%D8%B5%D9%85%20%D9%85%D9%86%DB%8C%D8%B1%20%D8%B3%DB%92%20%D9%85%D8%B4%D9%88%D8%B1%DB%92%20%DA%A9%DB%92%20%D9%84%DB%8C%DB%92%20%D8%B1%D8%A7%D8%A8%D8%B7%DB%81%20%DA%A9%D8%B1%D9%86%D8%A7%20%DB%81%DB%92%DB%94" target="_blank" class="w-full sm:w-auto bg-white hover:bg-emerald-50 text-emerald-800 border-2 border-emerald-600 px-5 py-3 rounded-2xl font-bold text-sm sm:text-base shadow-sm transition flex items-center justify-center gap-2">
+                        <a href="https://wa.me/923218545666?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%DB%8C%DA%A9%D9%85%D8%8C%20%D9%88%D9%84%DB%8C%20%D9%86%D9%81%D8%B3%DB%8C%D8%A7%D8%AA%DB%8C%20%DA%A9%D9%84%DB%8C%D9%86%DA%A9%20%D9%85%DB%8C%DA%BA%20%DA%88%D8%A7%DA%A9%D9%B9%D8%B1%20%D8%B9%D8%A7%D8%B5%D9%85%20%D9%85%D9%86%DB%8C%D8%B1%20%D8%B3%DB%92%20%D9%85%D8%B4%D9%88%D8%B1%DB%92%20%DA%A9%DB%92%20%D9%84%DB%8C%DB%92%20%D8%B1%D8%A7%D8%A8%D8%B7%DB%81%20%DA%A9%D8%B1%D9%86%D8%A7%20%DB%81%DB%92%DB%94" target="_blank" class="w-full sm:w-auto bg-white hover:bg-emerald-50 text-emerald-800 border-2 border-emerald-600 px-5 py-3 rounded-2xl font-bold text-sm sm:text-base btn-3d-whatsapp flex items-center justify-center gap-2">
                             <i class="fa-brands fa-whatsapp text-xl text-emerald-600"></i>
                             <span>واٹس ایپ پر رابطہ کریں</span>
                         </a>
@@ -259,22 +355,22 @@
 
                     <!-- 4 Quick Trust Badges -->
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-4">
-                        <div class="bg-white p-3 rounded-2xl border border-brand shadow-sm text-center">
+                        <div class="bg-white p-3 rounded-2xl border border-brand badge-3d text-center">
                             <div class="text-brand-primary text-base mb-1"><i class="fa-solid fa-user-shield"></i></div>
                             <p class="font-bold text-brand-navy text-xs sm:text-sm">مکمل رازداری</p>
                             <p class="font-en text-[10px] text-slate-500">100% Confidentiality</p>
                         </div>
-                        <div class="bg-white p-3 rounded-2xl border border-brand shadow-sm text-center">
+                        <div class="bg-white p-3 rounded-2xl border border-brand badge-3d text-center">
                             <div class="text-brand-primary text-base mb-1"><i class="fa-solid fa-stethoscope"></i></div>
                             <p class="font-bold text-brand-navy text-xs sm:text-sm">مستند ماہرین</p>
                             <p class="font-en text-[10px] text-slate-500">PM&DC Registered</p>
                         </div>
-                        <div class="bg-white p-3 rounded-2xl border border-brand shadow-sm text-center">
+                        <div class="bg-white p-3 rounded-2xl border border-brand badge-3d text-center">
                             <div class="text-emerald-600 text-base mb-1"><i class="fa-brands fa-whatsapp"></i></div>
                             <p class="font-bold text-brand-navy text-xs sm:text-sm">واٹس ایپ فالو اپ</p>
                             <p class="font-en text-[10px] text-slate-500">Prescription Follow-up</p>
                         </div>
-                        <div class="bg-white p-3 rounded-2xl border border-brand shadow-sm text-center">
+                        <div class="bg-white p-3 rounded-2xl border border-brand badge-3d text-center">
                             <div class="text-amber-600 text-base mb-1"><i class="fa-regular fa-calendar-xmark"></i></div>
                             <p class="font-bold text-brand-navy text-xs sm:text-sm">اتوار تعطیل</p>
                             <p class="font-en text-[10px] text-slate-500">Appointment Required</p>
@@ -283,8 +379,8 @@
                 </div>
 
                 <!-- Left Column: Official Clinic Information Card -->
-                <div class="lg:col-span-5 w-full">
-                    <div class="bg-white rounded-3xl shadow-xl border border-brand overflow-hidden w-full">
+                <div class="lg:col-span-5 w-full scene-3d">
+                    <div class="tilt-3d bg-white rounded-3xl card-3d border border-brand overflow-hidden w-full">
                         <div class="bg-brand-navy p-5 sm:p-7 text-white relative border-b-4" style="border-bottom-color: var(--brand-accent);">
                             <div class="flex items-center justify-between gap-3">
                                 <div class="min-w-0">
@@ -292,20 +388,20 @@
                                     <h3 class="text-xl sm:text-3xl font-bold font-nastaliq text-white">ولی نفسیاتی کلینک</h3>
                                     <p class="font-en text-[10px] sm:text-xs tracking-wider uppercase text-sky-300 mt-1" dir="ltr">WALI CLINIC — PSYCHIATRIC CENTER</p>
                                 </div>
-                                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
+                                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0 shadow-inner">
                                     <i class="fa-solid fa-hospital-user text-xl sm:text-2xl text-amber-300"></i>
                                 </div>
                             </div>
                         </div>
 
                         <div class="p-5 space-y-4">
-                            <div class="flex flex-wrap items-center justify-between gap-2 bg-brand-ice p-3.5 rounded-2xl border border-brand">
+                            <div class="flex flex-wrap items-center justify-between gap-2 bg-brand-ice p-3.5 rounded-2xl border border-brand shadow-sm">
                                 <div>
                                     <p class="text-xs font-bold text-brand-primary">کنسلٹنٹ ماہرِ نفسیات</p>
                                     <h4 class="text-lg sm:text-xl font-bold text-brand-navy font-nastaliq">ڈاکٹر عاصم منیر</h4>
                                     <p class="font-en text-[11px] text-slate-600 font-semibold" dir="ltr">MBBS (PB), DPP (King's College London)</p>
                                 </div>
-                                <span class="bg-white text-brand-navy font-en text-[10px] font-bold px-2.5 py-1 rounded-xl border border-brand" dir="ltr">
+                                <span class="bg-white text-brand-navy font-en text-[10px] font-bold px-2.5 py-1 rounded-xl border border-brand shadow-sm" dir="ltr">
                                     PM&DC: 32058-P
                                 </span>
                             </div>
@@ -329,7 +425,7 @@
                                 </div>
                             </div>
 
-                            <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200 text-xs sm:text-sm text-slate-800">
+                            <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200 text-xs sm:text-sm text-slate-800 shadow-inner">
                                 <p class="font-bold text-brand-navy mb-1"><i class="fa-solid fa-location-dot text-brand-primary ml-1"></i>مکمل پتہ:</p>
                                 <p>کلینک نمبر 262/B، پیپلز کالونی، نزد پیٹرول پمپ، ڈی گراؤنڈ، فیصل آباد۔</p>
                             </div>
@@ -342,10 +438,10 @@
     </section>
 
     <!-- 3. DOCTORS SECTION -->
-    <section id="doctors" class="py-12 lg:py-20 bg-white border-b border-brand w-full">
+    <section id="doctors" class="py-12 lg:py-20 bg-white border-b border-brand w-full scene-3d">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-10">
-                <span class="inline-block bg-brand-ice text-brand-primary border border-brand font-bold text-xs sm:text-sm px-4 py-1.5 rounded-full">
+                <span class="inline-block bg-brand-ice text-brand-primary border border-brand font-bold text-xs sm:text-sm px-4 py-1.5 rounded-full badge-3d">
                     میڈیکل پینل • ماہرینِ نفسیات
                 </span>
                 <h2 class="text-2xl sm:text-4xl font-bold text-brand-navy font-nastaliq mt-3">
@@ -353,12 +449,12 @@
                 </h2>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-6xl mx-auto scene-3d">
                 <!-- Dr. Asim Munir -->
-                <div class="bg-gradient-to-b from-[#EFF6FF]/70 to-white rounded-3xl p-5 sm:p-8 border-2 border-brand shadow-md flex flex-col justify-between">
+                <div class="tilt-3d card-3d bg-gradient-to-b from-[#EFF6FF]/70 to-white rounded-3xl p-5 sm:p-8 border-2 border-brand flex flex-col justify-between">
                     <div>
                         <div class="flex items-center gap-3.5 pb-4 mb-4 border-b border-brand">
-                            <div class="w-14 h-14 rounded-2xl btn-brand-gradient text-white flex items-center justify-center shadow-md shrink-0">
+                            <div class="w-14 h-14 rounded-2xl btn-brand-gradient emblem-3d text-white flex items-center justify-center shrink-0">
                                 <i class="fa-solid fa-user-doctor text-2xl"></i>
                             </div>
                             <div class="min-w-0">
@@ -370,7 +466,7 @@
                         <p class="text-slate-700 text-sm sm:text-base urdu-body mb-4">
                             ڈپریشن، اینگزائٹی، وہم و وسوسے (OCD)، مرگی کے دورے، نفسیاتی عوارض اور بچوں کے ذہنی و تعلیمی مسائل کے علاج میں خصوصی مہارت۔
                         </p>
-                        <div class="bg-white rounded-2xl p-4 border border-brand space-y-2 text-xs sm:text-sm text-slate-800">
+                        <div class="bg-white rounded-2xl p-4 border border-brand space-y-2 text-xs sm:text-sm text-slate-800 shadow-inner">
                             <p><strong>ایم۔بی۔بی۔ایس (پنجاب)</strong> — <span class="font-en font-semibold" dir="ltr">MBBS (PB)</span></p>
                             <p><strong>پی ایم اینڈ ڈی سی:</strong> <span class="font-en font-semibold" dir="ltr">32058-P</span></p>
                             <p><strong>ڈپلومہ ان سائیکاٹرک پریکٹس (کنگز کالج لندن)</strong> — <span class="font-en text-xs" dir="ltr">DPP (GKT School of Medicine, King's College London)</span></p>
@@ -379,10 +475,10 @@
                 </div>
 
                 <!-- Late Dr. Muhammad Munir -->
-                <div class="bg-slate-50/90 rounded-3xl p-5 sm:p-8 border border-slate-200 shadow-sm flex flex-col justify-between">
+                <div class="tilt-3d card-3d bg-slate-50/90 rounded-3xl p-5 sm:p-8 border border-slate-200 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center gap-3.5 pb-4 mb-4 border-b border-slate-200">
-                            <div class="w-14 h-14 rounded-2xl bg-brand-navy text-amber-300 flex items-center justify-center shadow-md shrink-0">
+                            <div class="w-14 h-14 rounded-2xl bg-brand-navy emblem-3d text-amber-300 flex items-center justify-center shrink-0">
                                 <i class="fa-solid fa-landmark text-xl"></i>
                             </div>
                             <div class="min-w-0">
@@ -394,7 +490,7 @@
                         <p class="text-slate-700 text-sm sm:text-base urdu-body mb-4">
                             ولی نفسیاتی کلینک کے بانی اور نامور ماہرِ اعصاب و نفسیات، جنہوں نے پاکستان اور سعودی عرب میں دہائیوں تک خدمات انجام دیں۔
                         </p>
-                        <div class="bg-white rounded-2xl p-4 border border-slate-200 space-y-2 text-xs sm:text-sm text-slate-800">
+                        <div class="bg-white rounded-2xl p-4 border border-slate-200 space-y-2 text-xs sm:text-sm text-slate-800 shadow-inner">
                             <p class="font-en font-semibold" dir="ltr">M.B.B.S. (Karachi), D.P.M.N. (Riyadh)</p>
                             <p class="font-en font-semibold" dir="ltr">Master in Psychiatry & Neurology (Riyadh)</p>
                             <p>سابق ڈپٹی ڈائریکٹر اینڈ چیف آف سٹاف، سائیکاٹرک ہسپتال (طائف) سعودی عرب</p>
@@ -406,9 +502,9 @@
     </section>
 
     <!-- 4. CONDITIONS SECTION -->
-    <section id="conditions" class="py-12 lg:py-20 bg-[#F8FAFC] border-b border-brand w-full">
+    <section id="conditions" class="py-12 lg:py-20 bg-[#F8FAFC] border-b border-brand w-full scene-3d">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-brand-navy rounded-3xl p-6 sm:p-10 text-white shadow-xl mb-10 text-center space-y-3 border border-blue-800">
+            <div class="card-3d bg-brand-navy rounded-3xl p-6 sm:p-10 text-white mb-10 text-center space-y-3 border border-blue-800">
                 <span class="inline-block bg-white/10 border border-white/20 text-amber-300 px-3.5 py-1 rounded-full text-xs font-bold">
                     عوامی طبی آگاہی پیغام
                 </span>
@@ -418,7 +514,7 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                <div class="bg-white rounded-3xl p-5 border border-brand shadow-sm">
+                <div class="card-3d card-3d-lift bg-white rounded-3xl p-5 border border-brand">
                     <h3 class="text-lg font-bold text-brand-navy font-nastaliq mb-2">اضطراب، مایوسی اور خوف</h3>
                     <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 urdu-body">
                         <li>• پریشانی، بے چینی، چڑچڑاپن اور قوتِ فیصلہ کی کمی</li>
@@ -428,7 +524,7 @@
                     </ul>
                 </div>
 
-                <div class="bg-white rounded-3xl p-5 border border-brand shadow-sm">
+                <div class="card-3d card-3d-lift bg-white rounded-3xl p-5 border border-brand">
                     <h3 class="text-lg font-bold text-brand-navy font-nastaliq mb-2">وہم، وسوسے اور بار بار کے خیالات</h3>
                     <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 urdu-body">
                         <li>• وہم اور وسوسہ، ایک ہی خیال کا بار بار آنا</li>
@@ -438,7 +534,7 @@
                     </ul>
                 </div>
 
-                <div class="bg-white rounded-3xl p-5 border border-brand shadow-sm">
+                <div class="card-3d card-3d-lift bg-white rounded-3xl p-5 border border-brand">
                     <h3 class="text-lg font-bold text-brand-navy font-nastaliq mb-2">جسمانی و اعصابی علامات</h3>
                     <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 urdu-body">
                         <li>• مسلسل سر درد اور آدھے سر کا درد</li>
@@ -448,7 +544,7 @@
                     </ul>
                 </div>
 
-                <div class="bg-white rounded-3xl p-5 border border-brand shadow-sm lg:col-span-2">
+                <div class="card-3d card-3d-lift bg-white rounded-3xl p-5 border border-brand lg:col-span-2">
                     <h3 class="text-lg font-bold text-brand-navy font-nastaliq mb-2">شدید ذہنی کیفیات، دورے اور منشیات کے مسائل</h3>
                     <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 urdu-body">
                         <li>• اپنے آپ سے باتیں کرنا، غیبی آوازیں سنائی دینا اور بے جا شک کرنا</li>
@@ -458,7 +554,7 @@
                     </ul>
                 </div>
 
-                <div class="bg-white rounded-3xl p-5 border border-brand shadow-sm">
+                <div class="card-3d card-3d-lift bg-white rounded-3xl p-5 border border-brand">
                     <h3 class="text-lg font-bold text-brand-navy font-nastaliq mb-2">بچوں اور بڑوں کی یادداشت</h3>
                     <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 urdu-body">
                         <li>• بچوں کے تعلیمی مسائل اور ہکلاہٹ</li>
@@ -471,7 +567,7 @@
     </section>
 
     <!-- 5. WHATSAPP PROTOCOL -->
-    <section id="whatsapp-guide" class="py-12 lg:py-20 bg-white border-b border-brand w-full">
+    <section id="whatsapp-guide" class="py-12 lg:py-20 bg-white border-b border-brand w-full scene-3d">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-8">
                 <h2 class="text-2xl sm:text-4xl font-bold text-brand-navy font-nastaliq">
@@ -479,7 +575,7 @@
                 </h2>
             </div>
 
-            <div class="bg-[#F8FAFC] rounded-3xl p-5 sm:p-8 border border-brand space-y-3.5 text-sm sm:text-base text-slate-800 urdu-body">
+            <div class="card-3d card-3d-lift bg-[#F8FAFC] rounded-3xl p-5 sm:p-8 border border-brand space-y-3.5 text-sm sm:text-base text-slate-800 urdu-body">
                 <p><strong>1.</strong> دوائیوں والی پرچی کی مکمل اور واضح تصویر کھینچیں۔</p>
                 <p><strong>2.</strong> تصویر کلینک کے واٹس ایپ نمبر <a href="https://wa.me/923218545666" class="font-en font-bold text-emerald-700 underline" dir="ltr">0321-8545666</a> پر ارسال کریں۔</p>
                 <p><strong>3.</strong> مریض کا مسئلہ مختصر وائس یا ٹیکسٹ میسج میں بتائیں۔</p>
@@ -490,16 +586,16 @@
     </section>
 
     <!-- 6. APPOINTMENT BY PHONE CALL -->
-    <section id="appointment" class="py-12 lg:py-20 bg-[#F8FAFC] border-b border-brand w-full">
+    <section id="appointment" class="py-12 lg:py-20 bg-[#F8FAFC] border-b border-brand w-full scene-3d">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border-2 border-brand space-y-6">
+            <div class="card-3d card-3d-lift bg-white rounded-3xl p-6 sm:p-10 border-2 border-brand space-y-6">
                 <h2 class="text-2xl sm:text-4xl font-bold text-brand-navy font-nastaliq">
                     کال کر کے وقت طے کریں
                 </h2>
                 <p class="text-sm sm:text-base text-slate-700 urdu-body">
                     آن لائن اپائنٹمنٹ کی سہولت دستیاب نہیں ہے۔ براہِ کرم صبح <strong>10:00 تا 1:00</strong> یا سہ پہر <strong>3:00 تا 5:00</strong> بجے کال کریں۔
                 </p>
-                <a href="tel:0418545666" class="inline-flex items-center justify-center gap-3 btn-brand-gradient text-white font-bold py-4 px-8 rounded-2xl shadow-lg text-lg w-full sm:w-auto">
+                <a href="tel:0418545666" class="inline-flex items-center justify-center gap-3 btn-brand-gradient text-white font-bold py-4 px-8 rounded-2xl text-lg w-full sm:w-auto">
                     <i class="fa-solid fa-phone-volume text-sky-300"></i>
                     <span>کال کریں: <span class="font-en" dir="ltr">041-8545666</span></span>
                 </a>
@@ -555,6 +651,21 @@
                 mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
                 mobileMenu.querySelectorAll('a').forEach(a => {
                     a.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+                });
+            }
+
+            // Subtle Mouse-Driven 3D Tilt (Hero Card & Doctor Cards)
+            if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+                document.querySelectorAll('.tilt-3d').forEach(card => {
+                    card.addEventListener('mousemove', (e) => {
+                        const rect = card.getBoundingClientRect();
+                        const x = (e.clientX - rect.left) / rect.width - 0.5;
+                        const y = (e.clientY - rect.top) / rect.height - 0.5;
+                        card.style.transform = `perspective(1200px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateZ(10px)`;
+                    });
+                    card.addEventListener('mouseleave', () => {
+                        card.style.transform = 'perspective(1200px) rotateY(0deg) rotateX(0deg) translateZ(0px)';
+                    });
                 });
             }
         });
